@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherGPT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="content">
+        <aside>
+            <div class="row">
+                <div class="card">
+                    <span class="label">Temperature</span>
+                    <h2 class="metric">28°C</h2>
+                    <p class="subtext">Partly Cloudy</p>
+                </div>
+                <div class="card">
+                    <span class="label">Feels Like</span>
+                    <h2 class="metric">31°C</h2>
+                    <p class="subtext">Warm breeze</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card card-wide">
+                    <span class="label">Sky Brief • Coimbatore</span>
+                    <p class="brief-text">Clear morning ahead with light clouds by 4 PM. Great weather for an evening walk—no umbrella needed.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card">
+                    <span class="label">Rain Chance</span>
+                    <h2 class="metric">15%</h2>
+                    <p class="subtext">Dry till 8 PM</p>
+                </div>
+                <div class="card">
+                    <span class="label">Humidity</span>
+                    <h2 class="metric">62%</h2>
+                    <p class="subtext">Dew point 19°</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card">
+                    <span class="label">Wind</span>
+                    <h2 class="metric">14 <span class="unit">km/h</span></h2>
+                    <p class="subtext">NW • Gusts 21</p>
+                </div>
+                <div class="card">
+                    <span class="label">UV Index</span>
+                    <h2 class="metric">6</h2>
+                    <p class="subtext">High • SPF 30+</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card">
+                    <span class="label">Air Quality</span>
+                    <h2 class="metric">42</h2>
+                    <p class="subtext">Good • PM2.5</p>
+                </div>
+                <div class="card">
+                    <span class="label">Visibility</span>
+                    <h2 class="metric">10 <span class="unit">km</span></h2>
+                    <p class="subtext">Crystal clear</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card">
+                    <span class="label">Sunrise</span>
+                    <h2 class="metric">06:24</h2>
+                    <p class="subtext">AM • +1m today</p>
+                </div>
+                <div class="card">
+                    <span class="label">Sunset</span>
+                    <h2 class="metric">06:08</h2>
+                    <p class="subtext">PM • Golden hr 5:35</p>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <!-- Hero state (moves/fades once chat starts) -->
+            <div class="hero" id="hero">
+                <h1>WeatherGPT</h1>
+                <p class="tagline">Plan your day with a conversation.</p>
+            </div>
+
+            <!-- Scrollable Chat Messages -->
+            <div class="chat-feed" id="chatFeed"></div>
+
+            <!-- Bottom Dock: Prompt Pills + Input Bar -->
+            <div class="chat-dock">
+                <div class="suggestions" id="suggestions">
+                    <button type="button" class="chip">Do I need an umbrella tonight?</button>
+                    <button type="button" class="chip">Good time for an evening run?</button>
+                    <button type="button" class="chip">Weekend outlook in Coimbatore</button>
+                </div>
+
+                <form class="chat-bar" id="chatForm" autocomplete="off">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask the sky anything..."
+                        required
+                    />
+                    <button type="submit" class="send-btn" aria-label="Send message">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatFeed = document.getElementById('chatFeed');
+        const hero = document.getElementById('hero');
+        const suggestions = document.getElementById('suggestions');
+
+        function appendMessage(text, sender) {
+            // Collapse hero & hide chips on first message
+            if (!hero.classList.contains('compact')) {
+                hero.classList.add('compact');
+                suggestions.style.display = 'none';
+            }
+
+            const bubble = document.createElement('div');
+            bubble.className = `message ${sender}`;
+            bubble.textContent = text;
+            chatFeed.appendChild(bubble);
+            chatFeed.scrollTop = chatFeed.scrollHeight;
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = chatInput.value.trim();
+            if (!query) return;
+
+            appendMessage(query, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                appendMessage(
+                    "In Coimbatore right now, it's 28°C with only a 15% chance of rain until 8 PM. You're good to head out without an umbrella.",
+                    'assistant'
+                );
+            }, 450);
+        });
+
+        document.querySelectorAll('.chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                chatInput.value = chip.textContent;
+                chatForm.dispatchEvent(new Event('submit'));
+            });
+        });
+    </script>
+
+</body>
+</html>
